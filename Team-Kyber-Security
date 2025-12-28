@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>DarkLayer — Cybersecurity Unit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+    --bg:#020617;
+    --panel:#0b1220;
+    --line:#1e293b;
+    --neon:#38bdf8;
+    --neon-soft:#7dd3fc;
+    --text:#e5e7eb;
+    --muted:#94a3b8;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body{
+    background: radial-gradient(circle at top, #020617 0%, #000 70%);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+/* background grid */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        linear-gradient(rgba(56,189,248,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56,189,248,.05) 1px, transparent 1px);
+    background-size:40px 40px;
+    pointer-events:none;
+}
+
+/* HEADER */
+header{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.glitch{
+    font-size:64px;
+    letter-spacing:4px;
+    position:relative;
+    color:var(--neon);
+    text-shadow:0 0 25px rgba(56,189,248,.6);
+}
+
+.glitch::before,
+.glitch::after{
+    content:attr(data-text);
+    position:absolute;
+    inset:0;
+    opacity:.7;
+}
+
+.glitch::before{
+    color:#22d3ee;
+    transform:translate(-2px,0);
+    animation:glitch 2.5s infinite;
+}
+
+.glitch::after{
+    color:#0ea5e9;
+    transform:translate(2px,0);
+    animation:glitch 3s infinite reverse;
+}
+
+@keyframes glitch{
+    0%{clip-path:inset(0 0 90% 0);}
+    20%{clip-path:inset(10% 0 60% 0);}
+    40%{clip-path:inset(40% 0 20% 0);}
+    60%{clip-path:inset(20% 0 50% 0);}
+    80%{clip-path:inset(70% 0 10% 0);}
+    100%{clip-path:inset(0 0 90% 0);}
+}
+
+header p{
+    margin-top:20px;
+    max-width:700px;
+    color:var(--muted);
+    font-size:18px;
+}
+
+/* SECTIONS */
+section{
+    max-width:1100px;
+    margin:0 auto;
+    padding:80px 20px;
+}
+
+h2{
+    font-size:34px;
+    color:var(--neon);
+    margin-bottom:25px;
+}
+
+p{
+    color:var(--muted);
+    line-height:1.7;
+}
+
+/* CARDS */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:linear-gradient(180deg, rgba(56,189,248,.05), transparent);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:25px;
+    backdrop-filter: blur(6px);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    border-color:var(--neon);
+    box-shadow:0 0 25px rgba(56,189,248,.15);
+}
+
+.card h3{
+    color:var(--neon-soft);
+    margin-bottom:10px;
+}
+
+/* FORM */
+form{
+    max-width:520px;
+    display:grid;
+    gap:15px;
+}
+
+input, select, textarea{
+    background:#020617;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px;
+    color:var(--text);
+}
+
+textarea{min-height:120px;}
+
+button{
+    background:linear-gradient(90deg,var(--neon),#22d3ee);
+    border:none;
+    padding:16px;
+    font-weight:600;
+    border-radius:12px;
+    cursor:pointer;
+    color:#020617;
+}
+
+button:hover{
+    box-shadow:0 0 30px rgba(56,189,248,.6);
+}
+
+/* NOTICE */
+.notice{
+    margin-top:25px;
+    border-left:4px solid var(--neon);
+    padding:15px;
+    background:#020617;
+    font-size:14px;
+    color:var(--muted);
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:40px 20px;
+    border-top:1px solid var(--line);
+    color:var(--muted);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1 class="glitch" data-text="DARKLAYER">DARKLAYER</h1>
+    <p>Cybersecurity unit focused on defense, analysis and ethical security research.</p>
+</header>
+
+<section>
+    <h2>О проекте</h2>
+    <p>
+        DarkLayer — это закрытая команда специалистов и обучающихся в сфере
+        кибербезопасности. Мы развиваем практические навыки защиты систем,
+        анализа угроз и безопасной архитектуры.
+    </p>
+</section>
+
+<section>
+    <h2>Направления</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Pentesting</h3>
+            <p>Этичное тестирование безопасности веб-систем и инфраструктуры.</p>
+        </div>
+        <div class="card">
+            <h3>Blue Team</h3>
+            <p>Мониторинг, реагирование на инциденты и защита.</p>
+        </div>
+        <div class="card">
+            <h3>OSINT</h3>
+            <p>Анализ информации из открытых источников.</p>
+        </div>
+        <div class="card">
+            <h3>DevSecOps</h3>
+            <p>Интеграция безопасности в процессы разработки.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Вступить в команду</h2>
+
+    <!-- Заменить action на Formspree / Google Forms -->
+    <form action="#" method="POST">
+        <input type="text" name="name" placeholder="Имя или ник" required>
+        <input type="number" name="age" placeholder="Возраст" required>
+        <select name="direction" required>
+            <option value="">Направление</option>
+            <option>Pentesting</option>
+            <option>Blue Team</option>
+            <option>OSINT</option>
+            <option>DevSecOps</option>
+        </select>
+        <textarea name="skills" placeholder="Навыки или интересы"></textarea>
+        <input type="text" name="contact" placeholder="Telegram / Discord" required>
+        <button type="submit">Отправить заявку</button>
+    </form>
+
+    <div class="notice">
+        Проект придерживается принципов законной и этичной кибербезопасности.
+        Незаконные действия не допускаются.
+    </div>
+</section>
+
+<footer>
+    © 2025 DarkLayer Cybersecurity Unit
+</footer>
+
+</body>
+</html>
